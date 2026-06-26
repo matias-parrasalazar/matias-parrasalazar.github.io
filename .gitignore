@@ -1,0 +1,13 @@
+# Fuente única de datos curriculares — NO publicar (contiene RUN, teléfono, dirección)
+_sheet_*.txt
+Base_Curricular_Matias_Parra.xlsx
+
+# Foto original duplicada (el sitio usa assets/profile.jpeg)
+Foto_cv.jpeg
+
+# Configuración local de herramientas
+.claude/
+
+# Sistema operativo
+Thumbs.db
+.DS_Store
