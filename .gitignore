@@ -9,6 +9,12 @@ Memo_Postulacion_Fundacion_Luksic.md
 # Foto original duplicada (el sitio usa assets/profile.jpeg)
 Foto_cv.jpeg
 
+# Otras versiones del CV — guardadas en local, no se publican (solo va la territorial en index.html)
+classic.html
+css/
+v2/
+v3/
+
 # Configuración local de herramientas
 .claude/
 

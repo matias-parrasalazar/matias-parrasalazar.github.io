@@ -1,564 +1,435 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Roberto Matías Parra-Salazar — Sociólogo, Doctorando en Ciencias Sociales (UFRO). Investigación socioambiental, regulación de riesgos, análisis de datos espaciales y cuantitativos.">
-    <meta name="author" content="Roberto Matías Parra-Salazar">
-    <title>Matías Parra-Salazar · Sociólogo · Investigación Socioambiental</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="stylesheet" href="css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matías Parra-Salazar — Sociólogo del territorio · Sur de Chile</title>
+<meta name="description" content="Sociólogo del territorio. Gestión territorial, vínculo con el sur de Chile, comunidades, riesgos socioambientales, educación y vocería pública.">
+<meta name="robots" content="noindex">
+<style>
+:root{
+  --paper:#f6f1e8;
+  --paper-2:#efe7d8;
+  --ink:#21302b;
+  --ink-soft:#4d5e54;
+  --ink-faint:#8a958c;
+  --pine:#173f3a;
+  --pine-light:#1f534c;
+  --forest:#4a7c59;
+  --clay:#c1654a;
+  --clay-deep:#a64f37;
+  --gold:#cf9b54;
+  --line:rgba(23,63,58,0.14);
+  --card:#fffdf8;
+  --serif:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  --mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+  --max:1140px;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.66;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--clay);color:#fff}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 32px}
+.mono{font-family:var(--mono);letter-spacing:.5px}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* topbar */
+.topbar{position:fixed;inset:0 0 auto 0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:18px 32px;
+  transition:.3s;border-bottom:1px solid transparent}
+.topbar.scrolled{background:rgba(246,241,232,.92);backdrop-filter:blur(12px);border-color:var(--line)}
+.topbar .logo{font-family:var(--serif);font-weight:700;font-size:1.05rem;color:var(--pine)}
+.topbar .logo b{color:var(--clay)}
+.topbar nav{display:flex;gap:26px}
+.topbar nav a{font-size:.8rem;font-weight:600;color:var(--ink-soft);letter-spacing:.3px}
+.topbar nav a:hover{color:var(--clay)}
+@media(max-width:760px){.topbar nav{display:none}}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden}
+.hero-art{position:absolute;inset:0;z-index:0}
+.hero-art svg{position:absolute;bottom:0;left:0;width:100%;height:auto}
+.hero-badge{display:inline-flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:30px;
+  padding:8px 16px;font-size:.74rem;font-weight:600;color:var(--pine);margin-bottom:28px;box-shadow:0 4px 18px rgba(23,63,58,.06)}
+.hero-badge .dot{width:8px;height:8px;border-radius:50%;background:var(--forest);box-shadow:0 0 0 0 rgba(74,124,89,.6);animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(74,124,89,.5)}70%{box-shadow:0 0 0 9px rgba(74,124,89,0)}100%{box-shadow:0 0 0 0 rgba(74,124,89,0)}}
+.hero-inner{position:relative;z-index:2;padding:120px 0 60px}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.6rem,6.4vw,5rem);line-height:1.02;letter-spacing:-1px;color:var(--pine)}
+.hero h1 em{font-style:italic;color:var(--clay)}
+.hero .lede{margin-top:26px;max-width:600px;font-size:clamp(1.05rem,2vw,1.28rem);color:var(--ink-soft)}
+.hero .lede b{color:var(--ink);font-weight:600}
+.hero-where{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px}
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--paper-2);border:1px solid var(--line);border-radius:8px;
+  padding:9px 14px;font-size:.82rem;color:var(--pine);font-weight:600}
+.chip svg{width:15px;height:15px;color:var(--clay)}
+.hero-cta{margin-top:38px;display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 26px;border-radius:8px;font-size:.9rem;font-weight:700;
+  transition:.25s;cursor:pointer;border:1.5px solid transparent}
+.btn-fill{background:var(--clay);color:#fff}
+.btn-fill:hover{background:var(--clay-deep);transform:translateY(-2px);box-shadow:0 8px 24px rgba(193,101,74,.3)}
+.btn-line{border-color:var(--pine);color:var(--pine)}
+.btn-line:hover{background:var(--pine);color:var(--paper);transform:translateY(-2px)}
+
+/* section */
+section{position:relative;z-index:2;padding:96px 0}
+.alt{background:var(--paper-2)}
+.eyebrow{font-family:var(--mono);font-size:.74rem;color:var(--clay);text-transform:uppercase;letter-spacing:2.5px;
+  display:flex;align-items:center;gap:12px;margin-bottom:16px;font-weight:600}
+.eyebrow::before{content:'';width:30px;height:1.5px;background:var(--clay)}
+.sec-title{font-family:var(--serif);font-weight:400;font-size:clamp(1.8rem,4vw,2.7rem);color:var(--pine);letter-spacing:-.5px;line-height:1.12}
+.sec-intro{max-width:680px;color:var(--ink-soft);margin-top:14px;font-size:1.05rem}
+
+/* PURPOSE / fit statement */
+.purpose{font-family:var(--serif);font-size:clamp(1.4rem,3vw,2.1rem);line-height:1.5;color:var(--pine);max-width:920px}
+.purpose em{font-style:italic;color:var(--clay)}
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:46px}
+.pillar{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px 20px;transition:.3s}
+.pillar:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(23,63,58,.08);border-color:var(--forest)}
+.pillar .ic{width:30px;height:30px;color:var(--forest);margin-bottom:14px}
+.pillar h4{font-family:var(--serif);font-size:1.1rem;color:var(--pine);margin-bottom:6px}
+.pillar p{font-size:.85rem;color:var(--ink-soft)}
+@media(max-width:760px){.pillars{grid-template-columns:1fr 1fr}}
+
+/* ALIGNMENT matrix — centerpiece */
+.fit-list{margin-top:46px;display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line)}
+.fit{display:grid;grid-template-columns:300px 1fr;gap:34px;padding:28px 0;border-bottom:1px solid var(--line);align-items:start;transition:.3s}
+.fit:hover{background:var(--card);padding-left:20px;padding-right:20px;border-radius:8px}
+.fit-need{display:flex;gap:14px;align-items:flex-start}
+.fit-need .num{font-family:var(--mono);font-size:.82rem;color:var(--clay);padding-top:3px}
+.fit-need h4{font-family:var(--serif);font-size:1.22rem;color:var(--pine);line-height:1.25}
+.fit-have{color:var(--ink-soft);font-size:.98rem}
+.fit-have b{color:var(--ink);font-weight:600}
+.fit-have .pin{display:inline-flex;align-items:center;gap:6px;color:var(--forest);font-weight:600;font-size:.82rem;
+  font-family:var(--mono);margin-top:8px}
+.fit-have .pin svg{width:14px;height:14px}
+@media(max-width:760px){.fit{grid-template-columns:1fr;gap:12px}}
+
+/* TIMELINE */
+.tl{position:relative;margin-top:46px;padding-left:30px}
+.tl::before{content:'';position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--clay),var(--forest))}
+.tl-item{position:relative;padding-bottom:34px}
+.tl-item::before{content:'';position:absolute;left:-30px;top:5px;width:14px;height:14px;border-radius:50%;background:var(--paper);
+  border:3px solid var(--clay)}
+.tl-item:nth-child(n+2)::before{border-color:var(--forest)}
+.tl-when{font-family:var(--mono);font-size:.76rem;color:var(--clay);font-weight:600;letter-spacing:.5px}
+.tl-role{font-family:var(--serif);font-size:1.3rem;color:var(--pine);margin:4px 0 2px}
+.tl-org{font-size:.85rem;color:var(--ink-faint);font-weight:600;margin-bottom:10px}
+.tl-desc{color:var(--ink-soft);font-size:.95rem;max-width:680px}
+
+/* ROOTS / territory band */
+.roots{display:grid;grid-template-columns:.9fr 1.1fr;gap:54px;align-items:center}
+.roots-photo{position:relative}
+.roots-photo img{width:100%;border-radius:14px;filter:saturate(.95);border:1px solid var(--line);box-shadow:0 18px 44px rgba(23,63,58,.14)}
+.roots-photo .cap{position:absolute;left:16px;bottom:16px;background:var(--card);border:1px solid var(--line);border-radius:8px;
+  padding:8px 14px;font-family:var(--mono);font-size:.7rem;color:var(--pine)}
+.roots h3{font-family:var(--serif);font-size:clamp(1.5rem,3vw,2.1rem);color:var(--pine);margin-bottom:18px;line-height:1.25}
+.roots p{color:var(--ink-soft);margin-bottom:14px}
+.roots p b{color:var(--ink)}
+.distance{margin-top:10px;display:inline-flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);
+  border-radius:10px;padding:12px 18px}
+.distance .big{font-family:var(--serif);font-size:1.7rem;color:var(--clay)}
+.distance .lbl{font-size:.82rem;color:var(--ink-soft)}
+@media(max-width:760px){.roots{grid-template-columns:1fr;gap:30px}}
+
+/* CREDENTIALS grid */
+.creds{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:44px}
+.cred{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px}
+.cred h4{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--clay);margin-bottom:16px}
+.cred ul{list-style:none;display:flex;flex-direction:column;gap:12px}
+.cred li{display:flex;gap:12px;font-size:.92rem;color:var(--ink-soft)}
+.cred li::before{content:'';flex-shrink:0;width:7px;height:7px;border-radius:50%;background:var(--forest);margin-top:8px}
+.cred li b{color:var(--ink);font-weight:600}
+.cred li .src{color:var(--ink-faint);font-style:italic}
+@media(max-width:760px){.creds{grid-template-columns:1fr}}
+
+/* CTA */
+.cta{text-align:center;background:var(--pine);color:var(--paper);padding:120px 0}
+.cta .eyebrow{justify-content:center;color:var(--gold)}
+.cta .eyebrow::before{background:var(--gold)}
+.cta h2{font-family:var(--serif);font-size:clamp(2rem,5vw,3.4rem);font-weight:400;line-height:1.12;margin-bottom:20px}
+.cta h2 em{font-style:italic;color:var(--gold)}
+.cta p{color:rgba(246,241,232,.72);max-width:560px;margin:0 auto 38px}
+.cta-info{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.cta-info a,.cta-info span{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);
+  border-radius:10px;padding:13px 20px;font-size:.92rem;font-weight:600;transition:.25s}
+.cta-info a:hover{background:var(--gold);color:var(--pine);border-color:var(--gold)}
+.cta-info svg{width:16px;height:16px;color:var(--gold)}
+.cta-info a:hover svg{color:var(--pine)}
+
+footer{background:var(--pine);color:rgba(246,241,232,.5);padding:28px 0;border-top:1px solid rgba(255,255,255,.1);
+  text-align:center;font-size:.8rem;font-family:var(--mono)}
+
+.switch{position:fixed;left:24px;bottom:22px;z-index:50;font-size:.74rem;font-weight:600;color:var(--pine);
+  background:rgba(255,253,248,.85);backdrop-filter:blur(8px);border:1px solid var(--line);padding:9px 15px;border-radius:30px;transition:.25s}
+.switch:hover{border-color:var(--clay);color:var(--clay)}
+</style>
 </head>
 <body>
 
-    <!-- ===================== NAVBAR ===================== -->
-    <nav class="navbar" id="navbar">
-        <div class="container nav-container">
-            <a href="#hero" class="nav-logo">MPS<span class="nav-dot">.</span></a>
-            <ul class="nav-links">
-                <li><a href="#about">Perfil</a></li>
-                <li><a href="#experience">Experiencia</a></li>
-                <li><a href="#publications">Publicaciones</a></li>
-                <li><a href="#projects">Proyectos</a></li>
-                <li><a href="#skills">Habilidades</a></li>
-                <li><a href="#contact">Contacto</a></li>
-            </ul>
+<div class="topbar" id="topbar">
+  <a href="#top" class="logo">Matías Parra<b>·</b>Salazar</a>
+  <nav>
+    <a href="#fit">Idoneidad</a>
+    <a href="#trayectoria">Trayectoria</a>
+    <a href="#territorio">Territorio</a>
+    <a href="#respaldo">Respaldo</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+</div>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <div class="hero-art" aria-hidden="true">
+    <svg viewBox="0 0 1440 320" preserveAspectRatio="none">
+      <path fill="#1f534c" fill-opacity="0.10" d="M0,224 C240,160 360,272 600,224 C840,176 960,96 1200,160 C1320,192 1400,176 1440,160 L1440,320 L0,320 Z"/>
+      <path fill="#4a7c59" fill-opacity="0.12" d="M0,256 C220,208 420,288 660,256 C900,224 1040,176 1280,224 C1360,240 1410,232 1440,224 L1440,320 L0,320 Z"/>
+      <path fill="#c1654a" fill-opacity="0.10" d="M0,288 C260,256 460,304 720,288 C980,272 1140,240 1380,272 L1440,280 L1440,320 L0,320 Z"/>
+    </svg>
+  </div>
+  <div class="wrap hero-inner">
+    <span class="hero-badge"><span class="dot"></span>Disponible · Gestión territorial · Sur de Chile</span>
+    <h1>Un sociólogo<br>con <em>raíces en el sur</em>,<br>al servicio del territorio.</h1>
+    <p class="lede">
+      Diez años uniendo <b>investigación socioambiental</b>, <b>gestión territorial</b> y trabajo
+      con comunidades en La Araucanía y los lagos del sur. Vivo en el territorio, conozco sus actores
+      y sé traducir el vínculo local en <b>resultados con evidencia</b>.
+    </p>
+    <div class="hero-where">
+      <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Temuco · La Araucanía</span>
+      <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M12 3v18"/></svg>Zona de los lagos del sur</span>
+      <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Conexión inmediata con Los Ríos</span>
+    </div>
+    <div class="hero-cta">
+      <a href="#fit" class="btn btn-fill">Mis fortalezas</a>
+      <a href="#contacto" class="btn btn-line">Conversemos</a>
+    </div>
+  </div>
+</header>
+
+<!-- ============ PURPOSE ============ -->
+<section id="purpose">
+  <div class="wrap">
+    <div class="eyebrow reveal">El sentido del rol</div>
+    <p class="purpose reveal">
+      La <em>gestión territorial</em> exige algo más que un buen currículum: pide confianza local,
+      lectura fina de las comunidades y capacidad de hacer que las cosas pasen.
+      Mi trayectoria se construyó haciendo exactamente eso, entre <em>oficinas municipales, comunidades y la academia</em>.
+    </p>
+    <div class="pillars">
+      <div class="pillar reveal">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        <h4>Educación</h4>
+        <p>10 años de docencia universitaria y formación de personas en el sur de Chile.</p>
+      </div>
+      <div class="pillar reveal">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <h4>Comunidad</h4>
+        <p>Cercanía con organizaciones de base y experiencia de trabajo en terreno en el sur de Chile.</p>
+      </div>
+      <div class="pillar reveal">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z"/><path d="M12 6v6l3 1"/></svg>
+        <h4>Conservación</h4>
+        <p>Investigación sobre lagos y cuencas del sur; mirada de riesgo socioambiental.</p>
+      </div>
+      <div class="pillar reveal">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 3v18h18"/><path d="M7 14l3-3 3 3 5-6"/></svg>
+        <h4>Desarrollo</h4>
+        <p>Coordinación de programas, formulación de proyectos y gestión pública territorial.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FIT MATRIX (centerpiece) ============ -->
+<section id="fit" class="alt">
+  <div class="wrap">
+    <div class="eyebrow reveal">Fortalezas clave</div>
+    <h2 class="sec-title reveal">Lo que pide la gestión territorial &nbsp;→&nbsp; lo que aporto</h2>
+    <p class="sec-intro reveal">Seis fortalezas para la gestión territorial, respaldadas por experiencia concreta y verificable.</p>
+
+    <div class="fit-list">
+      <div class="fit reveal">
+        <div class="fit-need"><span class="num">01</span><h4>Liderazgo y autonomía operativa</h4></div>
+        <div class="fit-have">
+          <b>Coordinador Territorial del Programa DIT</b> en la Municipalidad de Loncoche (ago 2025 – jul 2026): articulo
+          <b>12 oficinas municipales</b>, diseñé de forma autónoma el marco operativo y la plataforma SIGID, y estandaricé
+          procesos de reporte y monitoreo.
+          <span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Rol de coordinación vigente</span>
         </div>
-    </nav>
+      </div>
 
-    <!-- ===================== HERO ===================== -->
-    <header class="hero" id="hero">
-        <div class="hero-bg"></div>
-        <div class="container hero-content">
-            <div class="hero-text">
-                <p class="hero-greeting">Sociólogo · Investigador</p>
-                <h1 class="hero-name">
-                    Matías Parra
-                    <span class="hero-last">Salazar</span>
-                </h1>
-                <p class="hero-title">Doctorando en Ciencias Sociales (UFRO) · Becario FONDECYT</p>
-                <p class="hero-tagline">
-                    10 años de experiencia en <span class="highlight">investigación metodológica</span>,
-                    análisis de datos y ciencias sociales computacionales. Especializado en
-                    <span class="highlight">sociología ambiental</span>, regulación de riesgos socioambientales,
-                    dinámicas socioespaciales y evaluación de impacto territorial.
-                </p>
-
-                <div class="hero-metrics">
-                    <div class="hero-metric">
-                        <span class="metric-number">10+</span>
-                        <span class="metric-label">Años de experiencia</span>
-                    </div>
-                    <div class="hero-metric">
-                        <span class="metric-number">6</span>
-                        <span class="metric-label">Publicaciones indexadas</span>
-                    </div>
-                    <div class="hero-metric">
-                        <span class="metric-number">3</span>
-                        <span class="metric-label">Artículos Q1 (JCR)</span>
-                    </div>
-                    <div class="hero-metric">
-                        <span class="metric-number">8</span>
-                        <span class="metric-label">Ponencias en congresos</span>
-                    </div>
-                </div>
-
-                <div class="hero-cta">
-                    <a href="#contact" class="btn btn-primary">Contáctame</a>
-                    <a href="https://orcid.org/0000-0002-9981-6514" target="_blank" rel="noopener" class="btn btn-outline">Ver ORCID</a>
-                </div>
-            </div>
+      <div class="fit reveal">
+        <div class="fit-need"><span class="num">02</span><h4>Conexión con el territorio del sur de Chile</h4></div>
+        <div class="fit-have">
+          Vivo en <b>Temuco</b> y trabajo en <b>Loncoche</b> (Región de La Araucanía), con vínculo directo con la zona de los
+          lagos del sur y la Región de Los Ríos. Mi vida profesional completa se ha desarrollado en el sur, no a distancia.
+          <span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Residencia en el territorio</span>
         </div>
-    </header>
+      </div>
 
-    <!-- ===================== ABOUT ===================== -->
-    <section class="section" id="about">
-        <div class="container">
-            <h2 class="section-title">Perfil profesional</h2>
-            <p class="section-subtitle">Sociólogo orientado a la investigación socioambiental y la gestión territorial basada en evidencia</p>
-
-            <div class="about-content">
-                <div class="about-photo">
-                    <img src="assets/profile.jpeg" alt="Matías Parra-Salazar" class="profile-img">
-                </div>
-                <div class="about-text glass-card">
-                    <p>
-                        Soy <strong>Roberto Matías Parra-Salazar</strong>, sociólogo (UFRO, 2014), Magíster en Ciencias
-                        Sociales (UFRO, 2026) y actualmente <strong>Doctorando en Ciencias Sociales</strong> en la
-                        Universidad de La Frontera.
-                    </p>
-                    <p>
-                        Como <strong>becario FONDECYT Iniciación 11230310</strong>, cuento con producción indexada en
-                        <em>Sustainability</em> (Q1 JCR) sobre regulación de riesgos socioambientales en lagos de la
-                        Patagonia Norte. Mi investigación doctoral aborda la <strong>regulación e impactos
-                        socioambientales de la infraestructura de Inteligencia Artificial y centros de datos</strong>.
-                    </p>
-                    <p>
-                        Combino trayectoria en <strong>gestión territorial municipal</strong> con habilidades en análisis
-                        de datos espaciales y cuantitativos (Python, Google Earth Engine, GeoParquet, SPSS), aportando
-                        rigor metodológico a proyectos de desarrollo territorial y problemáticas socioambientales.
-                    </p>
-
-                    <div class="about-highlights">
-                        <div class="highlight-item">
-                            <svg class="highlight-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-                            <span>Doctorando en Ciencias Sociales</span>
-                        </div>
-                        <div class="highlight-item">
-                            <svg class="highlight-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7.4-6.3-4.6L5.7 21.4 8 14 2 9.4h7.6z"/></svg>
-                            <span>Becario FONDECYT 11230310</span>
-                        </div>
-                        <div class="highlight-item">
-                            <svg class="highlight-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-                            <span>Revisor · Routledge / Taylor &amp; Francis</span>
-                        </div>
-                        <div class="highlight-item">
-                            <svg class="highlight-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                            <span>Temuco, La Araucanía · Chile</span>
-                        </div>
-                    </div>
-
-                    <div class="about-cta">
-                        <a href="#experience" class="btn btn-primary">Ver experiencia</a>
-                    </div>
-                </div>
-            </div>
+      <div class="fit reveal">
+        <div class="fit-need"><span class="num">03</span><h4>Familiaridad con la temática mapuche</h4></div>
+        <div class="fit-have">
+          <b>Coordinador de Encuestadores en Terreno</b> del Instituto de Estudios Indígenas e Interculturales (IEII–UFRO, 2024)
+          para el estudio del estado de las <b>lenguas mapuche y aymara</b>. El rol implicó desplegar el trabajo de campo
+          integrándome con comunidades locales de La Araucanía y Alto Biobío.
+          <span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Contacto directo en terreno</span>
         </div>
-    </section>
+      </div>
 
-    <!-- ===================== EXPERIENCE ===================== -->
-    <section class="section section-alt" id="experience">
-        <div class="container">
-            <h2 class="section-title">Experiencia profesional</h2>
-            <p class="section-subtitle">Investigación, gestión territorial y docencia universitaria</p>
-
-            <div class="timeline">
-                <div class="timeline-item">
-                    <span class="timeline-dot"></span>
-                    <div class="timeline-content glass-card">
-                        <p class="timeline-period">Ago 2025 – Jul 2026 · Vigente</p>
-                        <h3>Coordinador Territorial Inclusivo (Programa DIT)</h3>
-                        <p class="timeline-org">Municipalidad de Loncoche – DIDECO</p>
-                        <p>Coordinación local del Programa Desarrollo Inclusivo Territorial articulando 12 oficinas municipales, con liderazgo en el diseño de la plataforma SIGID y estandarización de procesos de monitoreo.</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <span class="timeline-dot"></span>
-                    <div class="timeline-content glass-card">
-                        <p class="timeline-period">Abr 2026 – Jul 2026 · Vigente</p>
-                        <h3>Investigador responsable – Diagnóstico Territorial de la Infancia</h3>
-                        <p class="timeline-org">Municipalidad de Loncoche · Consejo de Seguridad Comunal</p>
-                        <p>Diseño metodológico de métodos mixtos y elaboración del Diagnóstico Territorial de la Infancia, traduciendo evidencia sociológica en insumos accionables para la toma de decisiones locales.</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <span class="timeline-dot"></span>
-                    <div class="timeline-content glass-card">
-                        <p class="timeline-period">Mayo 2026</p>
-                        <h3>Docente – Módulo Metodología Cualitativa</h3>
-                        <p class="timeline-org">Universidad Mayor · Magíster en Salud Pública y Gestión en Salud</p>
-                        <p>Diseño y dictado completo del módulo de Metodología Cualitativa para postgrado: paradigmas, diseño de estudios, técnicas de recolección y análisis temático.</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <span class="timeline-dot"></span>
-                    <div class="timeline-content glass-card">
-                        <p class="timeline-period">2023 – 2026</p>
-                        <h3>Becario FONDECYT Iniciación 11230310</h3>
-                        <p class="timeline-org">Universidad de La Frontera · IR: Dr. Felipe Sáez-Ardura</p>
-                        <p>Investigación sobre regulación de riesgos socioambientales en lagos del centro-sur de Chile: diseño metodológico, revisiones sistemáticas, coautoría indexada (Sustainability Q1) y análisis cualitativo (Atlas.ti).</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <span class="timeline-dot"></span>
-                    <div class="timeline-content glass-card">
-                        <p class="timeline-period">Mar 2024 – Jun 2024</p>
-                        <h3>Coordinador de Encuestadores en Terreno</h3>
-                        <p class="timeline-org">Instituto de Estudios Indígenas e Interculturales (IEII) – UFRO</p>
-                        <p>Coordinación del despliegue territorial para el estudio de medición inicial del estado de las lenguas indígenas aymara y mapuche en La Araucanía y Alto Biobío.</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <span class="timeline-dot"></span>
-                    <div class="timeline-content glass-card">
-                        <p class="timeline-period">2019 – 2023</p>
-                        <h3>Docente en Estadística y Metodología de la Investigación</h3>
-                        <p class="timeline-org">Universidad Santo Tomás (Temuco, Los Ángeles, Osorno)</p>
-                        <p>Docencia y guía de tesis en metodología, estadística e investigación cualitativa para Ciencias de la Salud y Psicología, supervisando entre 10 y 22 grupos de tesis anuales.</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <span class="timeline-dot"></span>
-                    <div class="timeline-content glass-card">
-                        <p class="timeline-period">2015 – Presente · Vigente</p>
-                        <h3>Asesor metodológico y estadístico (freelance)</h3>
-                        <p class="timeline-org">Trabajo independiente</p>
-                        <p>Asesoría a estudiantes y profesionales de Ciencias de la Salud, Sociales y Administración Pública: revisiones sistemáticas, análisis cuantitativo (SPSS) y diseño cualitativo.</p>
-                    </div>
-                </div>
-            </div>
-
-            <p class="section-subtitle" style="margin-top:8px;">También docente en Universidad San Sebastián, Universidad Mayor y Universidad Católica de Temuco (2017–2023).</p>
+      <div class="fit reveal">
+        <div class="fit-need"><span class="num">04</span><h4>Conocimientos en riesgos socioambientales</h4></div>
+        <div class="fit-have">
+          <b>Becario FONDECYT</b> del proyecto sobre contaminación de los lagos <b>Llanquihue y Villarrica</b> (2023–2026) y
+          tesis de Magíster sobre regulación socioambiental de lagos de la Patagonia Norte. <b>3 artículos Q1</b> en
+          <em>Sustainability</em> sobre regulación de cuencas y dinámicas del sur de Chile.
+          <span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Especialización acreditada</span>
         </div>
-    </section>
+      </div>
 
-    <!-- ===================== PUBLICATIONS ===================== -->
-    <section class="section" id="publications">
-        <div class="container">
-            <h2 class="section-title">Publicaciones</h2>
-            <p class="section-subtitle">Artículos indexados en WoS / Scopus · Producción derivada de proyectos FONDECYT</p>
-
-            <div class="publications-list">
-                <article class="pub-card glass-card">
-                    <p class="pub-year">2026</p>
-                    <h3>Regulation of Socio-Environmental Risks in the Field of Anthropogenic Pollution of Large Lakes in Northern Chilean Patagonia: The Cases of Llanquihue and Villarrica</h3>
-                    <p class="pub-authors">Sáez-Ardura, F., <strong>Parra-Salazar, M.</strong>, Vallejos-Romero, A., Cordoves-Sánchez, M., Cisternas-Irarrázabal, C., Arias-Lagos, L., &amp; Genaro, V.</p>
-                    <p class="pub-journal">Sustainability, 18(11), 5458</p>
-                    <div class="pub-badges">
-                        <span class="pub-badge">WoS / Scopus</span>
-                        <span class="pub-badge">Q1</span>
-                        <span class="pub-badge">FONDECYT 11230310</span>
-                    </div>
-                    <p class="pub-doi"><a href="https://doi.org/10.3390/su18115458" target="_blank" rel="noopener">doi.org/10.3390/su18115458 ↗</a></p>
-                </article>
-
-                <article class="pub-card glass-card">
-                    <p class="pub-year">2026</p>
-                    <h3>Airbnb and Housing Commodification in Small Tourist Cities in Southern Chile</h3>
-                    <p class="pub-authors">Vergara-Erices, L., <strong>Parra-Salazar, M.</strong>, &amp; Olea-Peñaloza, J.</p>
-                    <p class="pub-journal">Sustainability, 18(8), 3670</p>
-                    <div class="pub-badges">
-                        <span class="pub-badge">WoS / Scopus</span>
-                        <span class="pub-badge">Q1</span>
-                    </div>
-                    <p class="pub-doi"><a href="https://doi.org/10.3390/su18083670" target="_blank" rel="noopener">doi.org/10.3390/su18083670 ↗</a></p>
-                </article>
-
-                <article class="pub-card glass-card">
-                    <p class="pub-year">2025</p>
-                    <h3>Exploring the Socio-Environmental Regulation of Water — A Systematic Review of Sustainable Watershed Management</h3>
-                    <p class="pub-authors">Sáez-Ardura, F., <strong>Parra-Salazar, M.</strong>, Vallejos-Romero, A., Rodríguez-Rodríguez, I., Cordoves-Sánchez, M., Cisternas-Irarrázabal, C., Arias-Lagos, L., Garrido-Castillo, J., Aznar-Crespo, P., &amp; Genaro, V.</p>
-                    <p class="pub-journal">Sustainability, 17(4), 1588</p>
-                    <div class="pub-badges">
-                        <span class="pub-badge">WoS / Scopus</span>
-                        <span class="pub-badge">Q1</span>
-                        <span class="pub-badge">FONDECYT 11230310</span>
-                    </div>
-                    <p class="pub-doi"><a href="https://doi.org/10.3390/su17041588" target="_blank" rel="noopener">doi.org/10.3390/su17041588 ↗</a></p>
-                </article>
-
-                <article class="pub-card glass-card">
-                    <p class="pub-year">2023</p>
-                    <h3>Evidencia sobre instrumentos para medir el trabajo repetitivo y los efectos que provoca a nivel músculo esquelético: una revisión de alcance</h3>
-                    <p class="pub-authors">Cifuentes-Marín, J. B., Schrebler-Guzmán, C. P., <strong>Parra-Salazar, R. M.</strong>, Sabelle-Garcés, C. N., Alvial-Barra, M. T., &amp; Araya-González, C. P.</p>
-                    <p class="pub-journal">EID. Ergonomía, Investigación y Desarrollo, 5(1)</p>
-                    <div class="pub-badges">
-                        <span class="pub-badge">Scopus</span>
-                        <span class="pub-badge">Revisión de alcance</span>
-                    </div>
-                    <p class="pub-doi"><a href="https://doi.org/10.29393/EID5-12EIJC60012" target="_blank" rel="noopener">doi.org/10.29393/EID5-12EIJC60012 ↗</a></p>
-                </article>
-
-                <article class="pub-card glass-card">
-                    <p class="pub-year">2023</p>
-                    <h3>Evidencias sobre los factores de riesgo del síndrome de hombro doloroso en deportistas: una revisión de alcance</h3>
-                    <p class="pub-authors">Equipo de investigación (<strong>Parra-Salazar, M.</strong> como metodólogo)</p>
-                    <p class="pub-journal">RICCAFD — Revista Iberoamericana de Ciencias de la Actividad Física y el Deporte, 12(2)</p>
-                    <div class="pub-badges">
-                        <span class="pub-badge">Scopus</span>
-                        <span class="pub-badge">Revisión de alcance</span>
-                    </div>
-                    <p class="pub-doi"><a href="https://doi.org/10.24310/riccafd.12.2.2023.16863" target="_blank" rel="noopener">doi.org/10.24310/riccafd.12.2.2023.16863 ↗</a></p>
-                </article>
-
-                <article class="pub-card glass-card">
-                    <p class="pub-year">2022</p>
-                    <h3>Depresión, ansiedad y estado nutricional en adolescentes de la ciudad de Temuco</h3>
-                    <p class="pub-authors">Equipo de investigación (<strong>Parra-Salazar, M.</strong> como metodólogo)</p>
-                    <p class="pub-journal">REMA — Revista Electrónica de Metodología Aplicada, 24(1), 13-25</p>
-                    <div class="pub-badges">
-                        <span class="pub-badge">Latindex</span>
-                    </div>
-                    <p class="pub-doi"><a href="https://doi.org/10.17811/rema.24.1.2022.13-25" target="_blank" rel="noopener">doi.org/10.17811/rema.24.1.2022.13-25 ↗</a></p>
-                </article>
-            </div>
+      <div class="fit reveal">
+        <div class="fit-need"><span class="num">05</span><h4>Vínculo con educación</h4></div>
+        <div class="fit-have">
+          <b>10 años de docencia universitaria</b> en 5 universidades chilenas (Santo Tomás, San Sebastián, Mayor, UC Temuco,
+          UFRO) y dictado de un módulo de postgrado en el Magíster en Salud Pública de la U. Mayor (2026).
+          <span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Vocación pedagógica sostenida</span>
         </div>
-    </section>
+      </div>
 
-    <!-- ===================== PROJECTS ===================== -->
-    <section class="section section-alt" id="projects">
-        <div class="container">
-            <h2 class="section-title">Proyectos de investigación</h2>
-            <p class="section-subtitle">Líneas de trabajo en regulación socioambiental y gestión territorial</p>
-
-            <div class="projects-grid">
-                <article class="project-card glass-card">
-                    <div class="project-info">
-                        <h3>Regulación de riesgos socioambientales en lagos del centro-sur de Chile</h3>
-                        <div class="project-meta">
-                            <span>FONDECYT Iniciación 11230310</span>
-                            <span>2023 – 2026</span>
-                            <span>Becario</span>
-                        </div>
-                        <p>Investigación sobre la regulación socioambiental del recurso hídrico en los lagos Llanquihue y Villarrica, con marco teórico en risk-based approach y gobernanza ambiental. Origen de tres artículos Q1 en <em>Sustainability</em>.</p>
-                        <div class="project-stack">
-                            <span class="stack-tag">Sociología del riesgo</span>
-                            <span class="stack-tag">Cuencas hídricas</span>
-                            <span class="stack-tag">Atlas.ti</span>
-                            <span class="stack-tag">Revisión sistemática</span>
-                        </div>
-                        <a href="https://doi.org/10.3390/su18115458" target="_blank" rel="noopener" class="btn btn-outline">Ver publicación principal</a>
-                    </div>
-                </article>
-
-                <article class="project-card glass-card">
-                    <div class="project-info">
-                        <h3>Programa Desarrollo Inclusivo Territorial (DIT)</h3>
-                        <div class="project-meta">
-                            <span>Municipalidad de Loncoche – DIDECO</span>
-                            <span>2025 – 2026</span>
-                            <span>Coordinador Territorial</span>
-                        </div>
-                        <p>Programa municipal de gestión inclusiva que articula 12 oficinas. Incluye el diseño de la plataforma SIGID (Sistema Integrado de Gestión Inclusiva) y la estandarización de procesos mediante Fichas Técnicas Operativas.</p>
-                        <div class="project-stack">
-                            <span class="stack-tag">Gestión pública</span>
-                            <span class="stack-tag">Python</span>
-                            <span class="stack-tag">R</span>
-                            <span class="stack-tag">UI/UX</span>
-                            <span class="stack-tag">Interoperabilidad</span>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="project-card glass-card">
-                    <div class="project-info">
-                        <h3>Tesis doctoral: IA, centros de datos y regulación socioambiental</h3>
-                        <div class="project-meta">
-                            <span>UFRO · Doctorado en Ciencias Sociales</span>
-                            <span>2026 – En curso</span>
-                            <span>Investigador</span>
-                        </div>
-                        <p>Examina los impactos territoriales y socioambientales de la expansión global de centros de datos e infraestructura de Inteligencia Artificial, con énfasis en los marcos regulatorios emergentes.</p>
-                        <div class="project-stack">
-                            <span class="stack-tag">Inteligencia Artificial</span>
-                            <span class="stack-tag">Gobernanza tecnológica</span>
-                            <span class="stack-tag">Evaluación de impacto</span>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="project-card glass-card">
-                    <div class="project-info">
-                        <h3>Diagnóstico Territorial de la Infancia – Loncoche</h3>
-                        <div class="project-meta">
-                            <span>Consejo de Seguridad Comunal</span>
-                            <span>2026</span>
-                            <span>Investigador responsable</span>
-                        </div>
-                        <p>Diagnóstico territorial de la infancia con métodos mixtos: procesamiento estadístico de encuestas (Python/R), construcción de indicadores y presentación de hallazgos ante el Consejo de Seguridad Comunal.</p>
-                        <div class="project-stack">
-                            <span class="stack-tag">Métodos mixtos</span>
-                            <span class="stack-tag">Diagnóstico comunal</span>
-                            <span class="stack-tag">Indicadores</span>
-                        </div>
-                    </div>
-                </article>
-            </div>
+      <div class="fit reveal">
+        <div class="fit-need"><span class="num">06</span><h4>Capacidad de vocería pública</h4></div>
+        <div class="fit-have">
+          <b>Expositor en congresos internacionales</b> (Asunción 2025, São Luís 2025, Alicante 2024) y presentación de
+          resultados ante el Consejo de Seguridad Comunal de Loncoche. <b>Revisor par</b> del Routledge Handbook of
+          Technological Urbanism (Taylor &amp; Francis, 2026).
+          <span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Comunicación ante públicos diversos</span>
         </div>
-    </section>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <!-- ===================== PONENCIAS ===================== -->
-    <section class="section" id="ponencias">
-        <div class="container">
-            <h2 class="section-title">Ponencias y congresos</h2>
-            <p class="section-subtitle">Difusión científica en eventos nacionales e internacionales</p>
+<!-- ============ TIMELINE ============ -->
+<section id="trayectoria">
+  <div class="wrap">
+    <div class="eyebrow reveal">Trayectoria relevante</div>
+    <h2 class="sec-title reveal">Liderazgo, territorio y comunidad</h2>
+    <div class="tl">
+      <div class="tl-item reveal">
+        <div class="tl-when">Ago 2025 – Jul 2026 · Vigente</div>
+        <div class="tl-role">Coordinador Territorial · Programa Desarrollo Inclusivo Territorial (DIT)</div>
+        <div class="tl-org">Municipalidad de Loncoche — DIDECO</div>
+        <p class="tl-desc">Coordinación de 12 oficinas municipales, diseño del marco operativo y de la plataforma SIGID, diagnósticos territoriales y formulación de proyectos a fondos concursables (museos, cultura) y actualización normativa de participación ciudadana.</p>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-when">Mar – Jun 2024</div>
+        <div class="tl-role">Coordinador de Encuestadores en Terreno</div>
+        <div class="tl-org">Instituto de Estudios Indígenas e Interculturales (IEII) — UFRO</div>
+        <p class="tl-desc">Despliegue territorial del estudio de las lenguas mapuche y aymara: coordinación del equipo de encuestadores, integración en terreno con las comunidades locales para el levantamiento y aseguramiento de la calidad de los datos.</p>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-when">2023 – 2026</div>
+        <div class="tl-role">Becario FONDECYT · Regulación de riesgos socioambientales</div>
+        <div class="tl-org">Universidad de La Frontera — Lagos Llanquihue y Villarrica</div>
+        <p class="tl-desc">Diseño metodológico, trabajo de campo y análisis cualitativo sobre la contaminación de lagos del centro-sur de Chile; coautoría de tres artículos Q1 en <em>Sustainability</em>.</p>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-when">2017 – 2026</div>
+        <div class="tl-role">Docente universitario · Metodología y Estadística</div>
+        <div class="tl-org">Santo Tomás · San Sebastián · Mayor · UC Temuco · UFRO</div>
+        <p class="tl-desc">Una década formando estudiantes de pregrado y postgrado en investigación social, con supervisión de hasta 22 grupos de tesis por año.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-            <div class="ponencias-list">
-                <div class="ponencia-item glass-card">
-                    <strong>II Congreso Paraguayo de Sociología</strong> — Asociación Paraguaya de Sociología (APS)
-                    <p class="ponencia-meta">Expositor · Oral · Asunción, Paraguay · Octubre 2025</p>
-                </div>
-                <div class="ponencia-item glass-card">
-                    <strong>Evolución de las Percepciones sobre los Humedales Urbanos</strong> — I Congreso Internacional de Estudios Socioambientales (CIESA / RIDES)
-                    <p class="ponencia-meta">Expositor · Comunicación oral · Temuco / Alicante · Noviembre 2024</p>
-                </div>
-                <div class="ponencia-item glass-card">
-                    <strong>Lecciones en el estudio de los componentes socioculturales de la contaminación del lago Villarrica</strong> — 14° Seminario Regional de Biodiversidad
-                    <p class="ponencia-meta">Expositor · Oral · Araucanía, Chile · 2024 · FONDECYT 11230310</p>
-                </div>
-                <div class="ponencia-item glass-card">
-                    <strong>Desafíos y Tendencias en la Regulación Hídrica de Cuencas a Escala Internacional</strong> — III Congreso Internacional EIS
-                    <p class="ponencia-meta">Expositor · Oral · 2023 · FONDECYT 11230310</p>
-                </div>
-                <div class="ponencia-item glass-card">
-                    <strong>Contaminantes presentes en la Leche Humana: una revisión de alcance</strong> — XVIII Coloquio Panamericano de Investigación en Enfermería (UC Chile) y otros coloquios internacionales
-                    <p class="ponencia-meta">Coautor · Oral / Póster · Santiago · Colombia · 2024</p>
-                </div>
-            </div>
-        </div>
-    </section>
+<!-- ============ ROOTS / TERRITORY ============ -->
+<section id="territorio" class="alt">
+  <div class="wrap roots">
+    <div class="roots-photo reveal">
+      <img src="assets/profile.jpeg" alt="Matías Parra-Salazar">
+      <span class="cap mono">Roberto Matías Parra-Salazar</span>
+    </div>
+    <div class="reveal">
+      <div class="eyebrow">Raíces en el territorio</div>
+      <h3>No llego a conocer el sur: vengo de él y trabajo en él.</h3>
+      <p>Toda mi vida profesional —investigación, gestión municipal y docencia— ha ocurrido en el <b>sur de Chile</b>. Eso significa relaciones reales con autoridades locales, equipos técnicos y organizaciones de base, no contactos a construir desde cero.</p>
+      <p>Vivo en <b>Temuco</b> y trabajo en <b>Loncoche</b>, ambos en La Araucanía, con vínculo directo y permanente con la <b>zona de los lagos del sur</b> y la Región de Los Ríos.</p>
+      <div class="distance">
+        <span class="big">Sur de Chile</span>
+        <span class="lbl">vivo y trabajo<br>en el territorio</span>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <!-- ===================== SKILLS ===================== -->
-    <section class="section section-alt" id="skills">
-        <div class="container">
-            <h2 class="section-title">Habilidades técnicas</h2>
-            <p class="section-subtitle">Análisis de datos, métodos de investigación y ciencias sociales computacionales</p>
+<!-- ============ CREDENTIALS / BACKING ============ -->
+<section id="respaldo">
+  <div class="wrap">
+    <div class="eyebrow reveal">Respaldo académico y técnico</div>
+    <h2 class="sec-title reveal">Formación y herramientas</h2>
+    <div class="creds">
+      <div class="cred reveal">
+        <h4>Formación académica</h4>
+        <ul>
+          <li><span><b>Doctorando en Ciencias Sociales</b> · UFRO (en curso) — tesis sobre regulación e impactos socioambientales de infraestructura de IA</span></li>
+          <li><span><b>Magíster en Ciencias Sociales</b> · UFRO (2026) — <span class="src">tesis: regulación socioambiental de lagos de la Patagonia Norte</span></span></li>
+          <li><span><b>Licenciado en Sociología</b> · UFRO (2014)</span></li>
+        </ul>
+      </div>
+      <div class="cred reveal">
+        <h4>Producción e impacto</h4>
+        <ul>
+          <li><span><b>3 artículos Q1</b> en <em>Sustainability</em> (WoS/Scopus, 2025–2026) sobre regulación de cuencas y dinámicas del sur de Chile</span></li>
+          <li><span><b>Revisor par</b> · Routledge Handbook of Technological Urbanism — Taylor &amp; Francis (2026)</span></li>
+          <li><span><b>Ministrante y expositor</b> en congresos internacionales (Brasil, Paraguay, España)</span></li>
+        </ul>
+      </div>
+      <div class="cred reveal">
+        <h4>Gestión y territorio</h4>
+        <ul>
+          <li><span>Coordinación de <b>12 oficinas municipales</b> bajo el Programa DIT</span></li>
+          <li><span>Diagnósticos con <b>métodos mixtos</b> y presentación ante autoridades</span></li>
+          <li><span>Formulación de proyectos a <b>fondos concursables</b> (patrimonio, cultura)</span></li>
+        </ul>
+      </div>
+      <div class="cred reveal">
+        <h4>Herramientas de análisis</h4>
+        <ul>
+          <li><span>Datos territoriales: <b>Python · R · Google Earth Engine</b></span></li>
+          <li><span>Métodos: <b>SPSS · Atlas.ti</b>; revisiones sistemáticas</span></li>
+          <li><span>Idiomas: Español (nativo) · Inglés (intermedio-alto)</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
 
-            <div class="skills-grid">
-                <div class="skill-card glass-card">
-                    <svg class="skill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="8"/><rect x="12" y="6" width="3" height="12"/><rect x="17" y="13" width="3" height="5"/></svg>
-                    <h3>Análisis cuantitativo</h3>
-                    <p>SPSS (avanzado): limpieza de bases, estadística descriptiva e inferencial (t-test, ANOVA, chi-cuadrado, regresiones) y reportes. Microsoft Excel (intermedio).</p>
-                </div>
+<!-- ============ CTA ============ -->
+<section id="contacto" class="cta">
+  <div class="wrap reveal">
+    <div class="eyebrow">Conversemos</div>
+    <h2>Listo para liderar la<br><em>gestión territorial</em> de un proyecto.</h2>
+    <p>Con gusto profundizo en cualquier punto de mi trayectoria y cómo puedo aportar a un proyecto con impacto en el sur de Chile.</p>
+    <div class="cta-info">
+      <a href="mailto:rm.parrasalazar@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg>rm.parrasalazar@gmail.com</a>
+      <a href="https://orcid.org/0000-0002-9981-6514" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 8h0"/></svg>ORCID 0000-0002-9981-6514</a>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Temuco · Sur de Chile</span>
+    </div>
+  </div>
+</section>
 
-                <div class="skill-card glass-card">
-                    <svg class="skill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                    <h3>Análisis cualitativo</h3>
-                    <p>Atlas.ti (avanzado): codificación temática y categorial, análisis de entrevistas en proyectos FONDECYT. NVivo (básico).</p>
-                </div>
+<footer>© 2026 Roberto Matías Parra-Salazar · Sociólogo del territorio · Sur de Chile</footer>
 
-                <div class="skill-card glass-card">
-                    <svg class="skill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-                    <h3>Programación y análisis</h3>
-                    <p>Python (intermedio): análisis socioterritorial, automatización e integración con IA. R (básico-intermedio) para análisis estadístico y visualización.</p>
-                </div>
-
-                <div class="skill-card glass-card">
-                    <svg class="skill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>
-                    <h3>Geomática / SIG</h3>
-                    <p>Google Earth Engine (intermedio) para análisis espacial socioambiental y GeoParquet para manejo eficiente de datos geoespaciales.</p>
-                </div>
-
-                <div class="skill-card glass-card">
-                    <svg class="skill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>
-                    <h3>Edición técnica y gestión bibliográfica</h3>
-                    <p>LaTeX para redacción científica. Zotero, Mendeley y Rayyan (avanzado) para revisiones sistemáticas y de alcance; búsquedas en PubMed, WoS y Scopus.</p>
-                </div>
-
-                <div class="skill-card glass-card">
-                    <svg class="skill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
-                    <h3>Infraestructura e IA</h3>
-                    <p>Docker y Proxmox (operacional) para entornos de automatización y servidores de recolección. Uso avanzado de modelos de lenguaje (LLMs) para optimización de flujos de trabajo.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===================== TALLERES / CERTIFICACIONES ===================== -->
-    <section class="section" id="certifications">
-        <div class="container">
-            <h2 class="section-title">Talleres, idiomas y formación continua</h2>
-            <p class="section-subtitle">Transferencia metodológica y desarrollo profesional</p>
-
-            <div class="certifications glass-card">
-                <h3>Talleres dictados</h3>
-                <div class="certs-grid">
-                    <div class="cert-item">
-                        <svg class="cert-badge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-                        <span>
-                            <strong>Revisão sistemática para o estudo da regulação dos riscos socioambientais</strong>
-                            <span>IV ICSIA · RIDES · São Luís, Brasil · 2025 · Ministrante</span>
-                        </span>
-                    </div>
-                    <div class="cert-item">
-                        <svg class="cert-badge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-                        <span>
-                            <strong>Revisión sistemática: del estado del arte a la síntesis crítica</strong>
-                            <span>Postgrado FECSH · UFRO · Temuco · 2025 · Expositor</span>
-                        </span>
-                    </div>
-                    <div class="cert-item">
-                        <svg class="cert-badge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-                        <span>
-                            <strong>Módulo Metodología Cualitativa</strong>
-                            <span>Magíster en Salud Pública · Universidad Mayor · 2026 · Titular</span>
-                        </span>
-                    </div>
-                    <div class="cert-item">
-                        <svg class="cert-badge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-                        <span>
-                            <strong>Cursos de redacción científica</strong>
-                            <span>Enago Academy · Presentación de datos, estructura de artículos y revisiones</span>
-                        </span>
-                    </div>
-                    <div class="cert-item">
-                        <svg class="cert-badge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-                        <span>
-                            <strong>Idiomas</strong>
-                            <span>Español (nativo) · Inglés (intermedio, lectura académica fluida)</span>
-                        </span>
-                    </div>
-                    <div class="cert-item">
-                        <svg class="cert-badge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-                        <span>
-                            <strong>Revisor de pares</strong>
-                            <span>Routledge Handbook of Technological Urbanism · Taylor &amp; Francis · 2026</span>
-                        </span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===================== CONTACT ===================== -->
-    <section class="section section-alt" id="contact">
-        <div class="container">
-            <h2 class="section-title">Contacto</h2>
-            <p class="section-subtitle">Disponible para colaboraciones en investigación, consultoría socioambiental y docencia</p>
-
-            <div class="contact-grid">
-                <a href="mailto:rm.parrasalazar@gmail.com" class="contact-card glass-card">
-                    <svg class="contact-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg>
-                    <span class="contact-label">Email</span>
-                    <span class="contact-detail">rm.parrasalazar@gmail.com</span>
-                </a>
-
-                <a href="https://orcid.org/0000-0002-9981-6514" target="_blank" rel="noopener" class="contact-card glass-card">
-                    <svg class="contact-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 8h0"/></svg>
-                    <span class="contact-label">ORCID</span>
-                    <span class="contact-detail">0000-0002-9981-6514</span>
-                </a>
-
-                <div class="contact-card glass-card">
-                    <svg class="contact-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                    <span class="contact-label">Ubicación</span>
-                    <span class="contact-detail">Temuco, La Araucanía · Chile</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===================== FOOTER ===================== -->
-    <footer class="footer">
-        <div class="container">
-            © 2026 Roberto Matías Parra-Salazar · Sociólogo · Investigación Socioambiental · ORCID 0000-0002-9981-6514
-        </div>
-    </footer>
-
-    <!-- ===================== SCRIPT ===================== -->
-    <script>
-        // Navbar scrolled state
-        const navbar = document.getElementById('navbar');
-        const onScroll = () => navbar.classList.toggle('scrolled', window.scrollY > 60);
-        window.addEventListener('scroll', onScroll, { passive: true });
-        onScroll();
-
-        // Smooth-scroll for in-page anchors (fallback for older browsers)
-        document.querySelectorAll('a[href^="#"]').forEach(link => {
-            link.addEventListener('click', e => {
-                const target = document.querySelector(link.getAttribute('href'));
-                if (target) {
-                    e.preventDefault();
-                    target.scrollIntoView({ behavior: 'smooth' });
-                }
-            });
-        });
-    </script>
+<script>
+const tb=document.getElementById('topbar');
+const onScroll=()=>tb.classList.toggle('scrolled',window.scrollY>40);
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:0.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
 </body>
 </html>
