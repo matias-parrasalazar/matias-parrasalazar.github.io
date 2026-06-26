@@ -11,15 +11,15 @@
 }
 
 :root {
-    --color-primary: #0c1929;
-    --color-primary-light: #162a42;
-    --color-accent: #14b8a6;
-    --color-accent-hover: #0d9488;
-    --color-bg: #fafbfc;
-    --color-bg-alt: #f2f4f7;
-    --color-text: #1a2332;
-    --color-text-light: #4a5568;
-    --color-text-muted: #8896a6;
+    --color-primary: #14342b;
+    --color-primary-light: #1e4a3c;
+    --color-accent: #d99a4e;
+    --color-accent-hover: #c4863a;
+    --color-bg: #faf8f4;
+    --color-bg-alt: #f0ece4;
+    --color-text: #1f2a24;
+    --color-text-light: #4a5a50;
+    --color-text-muted: #8a948b;
     --color-white: #ffffff;
     --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
     --shadow-md: 0 4px 16px rgba(0,0,0,0.07);
@@ -189,8 +189,8 @@ img {
     content: '';
     position: absolute;
     inset: 0;
-    background: radial-gradient(ellipse at 20% 50%, rgba(20,184,166,0.10) 0%, transparent 60%),
-                radial-gradient(ellipse at 80% 20%, rgba(20,184,166,0.05) 0%, transparent 50%);
+    background: radial-gradient(ellipse at 20% 50%, rgba(217,154,78,0.10) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(217,154,78,0.05) 0%, transparent 50%);
     z-index: 1;
 }
 
@@ -297,13 +297,13 @@ img {
 
 .btn-primary {
     background: var(--color-accent);
-    color: var(--color-white);
+    color: var(--color-primary);
 }
 
 .btn-primary:hover {
     background: var(--color-accent-hover);
     transform: translateY(-1px);
-    box-shadow: 0 4px 16px rgba(20,184,166,0.35);
+    box-shadow: 0 4px 16px rgba(217,154,78,0.35);
 }
 
 .btn-outline {
@@ -326,7 +326,7 @@ img {
 .project-card .btn-outline:hover {
     color: var(--color-accent);
     border-color: var(--color-accent);
-    background: rgba(20,184,166,0.06);
+    background: rgba(217,154,78,0.06);
 }
 
 /* --- SECTIONS --- */

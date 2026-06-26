@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matías Parra-Salazar — Dossier</title>
+<meta name="description" content="Sociólogo · Doctorando en Ciencias Sociales (UFRO). Investigación socioambiental, regulación de riesgos y ciencias sociales computacionales.">
+<style>
+:root{
+  --bg:#0c130f;
+  --bg-2:#0f1813;
+  --surface:#13201a;
+  --surface-2:#172620;
+  --text:#ece9df;
+  --muted:#8f988d;
+  --faint:#5f685e;
+  --amber:#e3a85b;
+  --amber-dim:#b9853f;
+  --sage:#86b394;
+  --line:rgba(255,255,255,0.08);
+  --line-strong:rgba(255,255,255,0.16);
+  --serif:Georgia,'Times New Roman',serif;
+  --mono:ui-monospace,'Cascadia Code','SF Mono',Menlo,Consolas,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  --max:1180px;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--sans);
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+::selection{background:var(--amber);color:#0c130f}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 32px}
+.mono{font-family:var(--mono);letter-spacing:0.5px}
+
+/* grain / vignette overlay */
+.overlay{position:fixed;inset:0;pointer-events:none;z-index:1;
+  background:radial-gradient(ellipse at 50% 0%,transparent 55%,rgba(0,0,0,0.55) 100%);}
+
+/* progress bar */
+.progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--amber);z-index:60;transition:width .1s linear}
+
+/* ---- side nav dots ---- */
+.dots{position:fixed;right:26px;top:50%;transform:translateY(-50%);z-index:50;display:flex;flex-direction:column;gap:16px}
+.dots a{width:9px;height:9px;border-radius:50%;border:1px solid var(--faint);transition:.3s;position:relative}
+.dots a.active,.dots a:hover{background:var(--amber);border-color:var(--amber);box-shadow:0 0 12px rgba(227,168,91,.6)}
+.dots a span{position:absolute;right:18px;top:50%;transform:translateY(-50%);white-space:nowrap;
+  font-family:var(--mono);font-size:.62rem;color:var(--muted);opacity:0;transition:.3s;text-transform:uppercase;letter-spacing:1px}
+.dots a:hover span{opacity:1}
+
+/* ---- top bar ---- */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;
+  padding:22px 32px;mix-blend-mode:difference}
+.topbar .logo{font-family:var(--mono);font-weight:700;letter-spacing:1px;font-size:.9rem}
+.topbar .logo b{color:var(--amber)}
+.topbar .avail{font-family:var(--mono);font-size:.66rem;color:var(--text);display:flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:1.5px}
+.pulse{width:8px;height:8px;border-radius:50%;background:var(--sage);box-shadow:0 0 0 0 rgba(134,179,148,.7);animation:pulse 2.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(134,179,148,.6)}70%{box-shadow:0 0 0 10px rgba(134,179,148,0)}100%{box-shadow:0 0 0 0 rgba(134,179,148,0)}}
+
+/* ---- HERO ---- */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;position:relative;padding:120px 0 80px}
+.hero-lines{position:absolute;inset:0;z-index:0;opacity:.5}
+.kicker{font-family:var(--mono);font-size:.78rem;color:var(--amber);letter-spacing:4px;text-transform:uppercase;margin-bottom:26px;
+  display:flex;align-items:center;gap:14px}
+.kicker::before{content:'';width:46px;height:1px;background:var(--amber)}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(3rem,10vw,8.5rem);line-height:.95;letter-spacing:-2px;position:relative;z-index:2}
+.hero h1 .l2{display:block;color:transparent;-webkit-text-stroke:1.3px var(--text);text-stroke:1.3px var(--text)}
+.hero h1 em{font-style:italic;color:var(--amber)}
+.hero-sub{margin-top:34px;display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 24px;position:relative;z-index:2}
+.hero-role{font-size:clamp(1.05rem,2.2vw,1.5rem);color:var(--text)}
+.rotator{color:var(--amber);font-family:var(--serif);font-style:italic}
+.hero-desc{margin-top:30px;max-width:560px;color:var(--muted);font-size:1.02rem;position:relative;z-index:2}
+.hero-desc b{color:var(--text);font-weight:600}
+.hero-actions{margin-top:42px;display:flex;gap:18px;flex-wrap:wrap;position:relative;z-index:2}
+.btn{font-family:var(--mono);font-size:.8rem;letter-spacing:1px;text-transform:uppercase;padding:15px 28px;border-radius:2px;
+  transition:.3s;display:inline-flex;align-items:center;gap:10px;cursor:pointer;border:1px solid var(--line-strong)}
+.btn-fill{background:var(--amber);color:#0c130f;border-color:var(--amber);font-weight:700}
+.btn-fill:hover{background:var(--text);border-color:var(--text)}
+.btn-ghost:hover{border-color:var(--amber);color:var(--amber)}
+.scrollcue{position:absolute;bottom:34px;left:32px;font-family:var(--mono);font-size:.66rem;color:var(--faint);letter-spacing:2px;
+  display:flex;align-items:center;gap:10px;text-transform:uppercase}
+.scrollcue::before{content:'';width:1px;height:42px;background:linear-gradient(var(--amber),transparent);animation:drop 2s infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ---- section frame ---- */
+section{position:relative;z-index:2;padding:120px 0}
+.sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:60px;border-bottom:1px solid var(--line);padding-bottom:20px}
+.sec-num{font-family:var(--mono);font-size:.8rem;color:var(--amber)}
+.sec-title{font-family:var(--serif);font-size:clamp(1.8rem,4vw,2.8rem);font-weight:400;letter-spacing:-1px}
+.sec-meta{margin-left:auto;font-family:var(--mono);font-size:.7rem;color:var(--faint);text-transform:uppercase;letter-spacing:1px}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---- METRICS ---- */
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.metric{background:var(--bg);padding:34px 28px}
+.metric .n{font-family:var(--serif);font-size:clamp(2.4rem,5vw,3.6rem);line-height:1;color:var(--amber)}
+.metric .n small{font-size:1.4rem;color:var(--amber-dim)}
+.metric .l{font-family:var(--mono);font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-top:12px}
+
+/* ---- ABOUT ---- */
+.about{display:grid;grid-template-columns:1.4fr .9fr;gap:60px;align-items:start}
+.about-lead{font-family:var(--serif);font-size:clamp(1.35rem,2.6vw,1.9rem);line-height:1.5;font-weight:400}
+.about-lead em{color:var(--amber);font-style:italic}
+.about-body{color:var(--muted);margin-top:26px;font-size:1.02rem}
+.about-body p{margin-bottom:14px}
+.about-body b{color:var(--text)}
+.portrait{position:relative}
+.portrait img{width:100%;border-radius:3px;filter:grayscale(1) contrast(1.05);transition:.6s;border:1px solid var(--line)}
+.portrait:hover img{filter:grayscale(0) contrast(1)}
+.portrait::after{content:'';position:absolute;inset:0;border:1px solid var(--amber);border-radius:3px;transform:translate(14px,14px);z-index:-1}
+.portrait .tag{position:absolute;bottom:14px;left:14px;background:var(--bg);border:1px solid var(--line);padding:8px 14px;
+  font-family:var(--mono);font-size:.66rem;color:var(--amber);letter-spacing:1px}
+
+/* ---- WORK / experience ---- */
+.work-item{display:grid;grid-template-columns:140px 1fr auto;gap:30px;padding:30px 0;border-top:1px solid var(--line);
+  align-items:baseline;transition:.4s;position:relative}
+.work-item:hover{padding-left:18px}
+.work-item:hover .w-role{color:var(--amber)}
+.work-item::after{content:'↗';position:absolute;right:0;top:30px;color:var(--faint);transition:.4s}
+.work-item:hover::after{color:var(--amber);transform:translate(4px,-4px)}
+.w-year{font-family:var(--mono);font-size:.78rem;color:var(--faint)}
+.w-role{font-family:var(--serif);font-size:1.35rem;transition:.3s;margin-bottom:6px}
+.w-org{font-family:var(--mono);font-size:.74rem;color:var(--amber-dim);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
+.w-desc{color:var(--muted);font-size:.95rem;max-width:620px}
+.w-tag{font-family:var(--mono);font-size:.66rem;color:var(--muted);border:1px solid var(--line);padding:4px 10px;border-radius:20px}
+
+/* ---- PUBLICATIONS + chart ---- */
+.pub-layout{display:grid;grid-template-columns:1fr 320px;gap:60px;align-items:start}
+.pub-list{display:flex;flex-direction:column}
+.pub{padding:26px 0;border-top:1px solid var(--line);transition:.4s}
+.pub:hover{background:linear-gradient(90deg,rgba(227,168,91,.05),transparent);padding-left:14px}
+.pub-top{display:flex;justify-content:space-between;gap:20px;align-items:baseline}
+.pub h3{font-family:var(--serif);font-size:1.15rem;font-weight:400;line-height:1.4;max-width:560px}
+.pub .yr{font-family:var(--mono);color:var(--amber);font-size:.82rem;flex-shrink:0}
+.pub .auth{color:var(--faint);font-size:.84rem;margin-top:8px}
+.pub .auth b{color:var(--sage)}
+.pub .jr{color:var(--muted);font-size:.84rem;font-style:italic;margin-top:4px}
+.pub .badges{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+.bdg{font-family:var(--mono);font-size:.62rem;letter-spacing:.5px;padding:3px 9px;border-radius:2px;border:1px solid var(--line-strong);color:var(--muted)}
+.bdg.q1{color:var(--amber);border-color:var(--amber-dim)}
+.pub .doi{font-family:var(--mono);font-size:.72rem;color:var(--sage);margin-top:10px;display:inline-block}
+.pub .doi:hover{color:var(--amber)}
+.chart-card{position:sticky;top:90px;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:26px}
+.chart-card h4{font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:24px}
+.chart{display:flex;align-items:flex-end;gap:14px;height:170px}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:10px;height:100%;justify-content:flex-end}
+.bar{width:100%;background:linear-gradient(var(--amber),var(--amber-dim));border-radius:2px 2px 0 0;height:0;transition:height 1.1s cubic-bezier(.2,.8,.2,1);position:relative}
+.bar span{position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:.72rem;color:var(--text)}
+.bar-yr{font-family:var(--mono);font-size:.66rem;color:var(--faint)}
+.chart-note{margin-top:20px;font-size:.74rem;color:var(--faint);font-family:var(--mono)}
+
+/* ---- SKILLS ---- */
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.skill{background:var(--bg);padding:30px 26px;transition:.4s}
+.skill:hover{background:var(--surface)}
+.skill .i{font-family:var(--mono);font-size:.7rem;color:var(--amber);margin-bottom:14px}
+.skill h4{font-family:var(--serif);font-size:1.25rem;font-weight:400;margin-bottom:12px}
+.skill .tags{display:flex;flex-wrap:wrap;gap:7px}
+.skill .tags span{font-family:var(--mono);font-size:.68rem;color:var(--muted);border:1px solid var(--line);padding:5px 10px;border-radius:2px;transition:.3s}
+.skill .tags span:hover{border-color:var(--amber);color:var(--amber)}
+
+/* ---- CONTACT ---- */
+.cta{text-align:center;padding:140px 0}
+.cta .big{font-family:var(--serif);font-size:clamp(2.4rem,7vw,5.5rem);line-height:1;letter-spacing:-2px;font-weight:400}
+.cta .big em{font-style:italic;color:var(--amber)}
+.cta-mail{display:inline-block;margin-top:40px;font-family:var(--mono);font-size:clamp(1rem,2.4vw,1.5rem);color:var(--amber);
+  border-bottom:1px solid var(--amber-dim);padding-bottom:6px;transition:.3s}
+.cta-mail:hover{letter-spacing:1px}
+.cta-links{margin-top:46px;display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+
+/* ---- footer ---- */
+footer{border-top:1px solid var(--line);padding:40px 0;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  font-family:var(--mono);font-size:.72rem;color:var(--faint)}
+footer a:hover{color:var(--amber)}
+.switch{position:fixed;left:26px;bottom:24px;z-index:50;font-family:var(--mono);font-size:.66rem;color:var(--muted);
+  border:1px solid var(--line);background:rgba(12,19,15,.7);backdrop-filter:blur(8px);padding:9px 14px;border-radius:30px;transition:.3s;text-transform:uppercase;letter-spacing:1px}
+.switch:hover{border-color:var(--amber);color:var(--amber)}
+
+@media(max-width:880px){
+  .about{grid-template-columns:1fr;gap:40px}
+  .pub-layout{grid-template-columns:1fr}
+  .chart-card{position:static;order:-1}
+  .metrics{grid-template-columns:1fr 1fr}
+  .skills{grid-template-columns:1fr}
+  .work-item{grid-template-columns:1fr;gap:6px}
+  .work-item::after{display:none}
+  .dots{display:none}
+}
+@media(max-width:520px){
+  .wrap{padding:0 20px}
+  .metrics{grid-template-columns:1fr 1fr}
+  .topbar .avail span{display:none}
+}
+</style>
+</head>
+<body>
+<div class="overlay"></div>
+<div class="progress" id="progress"></div>
+
+<nav class="dots" id="dots">
+  <a href="#hero" data-l="Inicio"><span>Inicio</span></a>
+  <a href="#about" data-l="Perfil"><span>Perfil</span></a>
+  <a href="#work" data-l="Trayectoria"><span>Trayectoria</span></a>
+  <a href="#pubs" data-l="Publicaciones"><span>Publicaciones</span></a>
+  <a href="#skills" data-l="Métodos"><span>Métodos</span></a>
+  <a href="#contact" data-l="Contacto"><span>Contacto</span></a>
+</nav>
+
+<div class="topbar">
+  <a href="#hero" class="logo">PARRA<b>·</b>SALAZAR</a>
+  <div class="avail"><span class="pulse"></span><span>Disponible para colaborar</span></div>
+</div>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="hero">
+  <svg class="hero-lines" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g fill="none" stroke="#e3a85b" stroke-width="1" opacity="0.18">
+      <path d="M-50,520 C200,420 400,560 650,470 S1050,400 1260,500"/>
+      <path d="M-50,560 C220,470 420,600 660,510 S1060,450 1260,545"/>
+      <path d="M-50,600 C240,520 440,640 670,560 S1070,500 1260,590"/>
+      <path d="M-50,640 C260,570 460,680 680,610 S1080,560 1260,640"/>
+      <path d="M-50,680 C280,620 480,720 690,660 S1090,620 1260,690"/>
+    </g>
+  </svg>
+  <div class="wrap">
+    <p class="kicker">Sociólogo · Investigación socioambiental</p>
+    <h1>Matías Parra<span class="l2">Salazar<em>.</em></span></h1>
+    <div class="hero-sub">
+      <span class="hero-role">Convierto</span>
+      <span class="rotator" id="rotator">datos territoriales</span>
+      <span class="hero-role">en decisiones con evidencia.</span>
+    </div>
+    <p class="hero-desc">
+      Doctorando en Ciencias Sociales (UFRO) y becario <b>FONDECYT</b>. Una década uniendo
+      <b>rigor metodológico</b>, análisis computacional y mirada territorial para abordar los
+      riesgos socioambientales de nuestro tiempo.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn btn-fill">Trabajemos juntos</a>
+      <a href="#work" class="btn btn-ghost">Ver trayectoria</a>
+    </div>
+  </div>
+  <div class="scrollcue mono">Scroll</div>
+</header>
+
+<!-- ================= METRICS ================= -->
+<section id="metrics" style="padding-top:40px">
+  <div class="wrap reveal">
+    <div class="metrics">
+      <div class="metric"><div class="n"><span class="count" data-to="10">0</span><small>+</small></div><div class="l">Años de experiencia</div></div>
+      <div class="metric"><div class="n"><span class="count" data-to="6">0</span></div><div class="l">Publicaciones indexadas</div></div>
+      <div class="metric"><div class="n"><span class="count" data-to="3">0</span></div><div class="l">Artículos Q1 (JCR)</div></div>
+      <div class="metric"><div class="n"><span class="count" data-to="5">0</span></div><div class="l">Universidades como docente</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">01</span><h2 class="sec-title">Perfil</h2><span class="sec-meta">Quién soy</span></div>
+    <div class="about">
+      <div class="reveal">
+        <p class="about-lead">
+          Sociólogo que trabaja en la frontera entre las <em>ciencias sociales</em>,
+          los <em>datos</em> y el <em>territorio</em>.
+        </p>
+        <div class="about-body">
+          <p>Soy <b>Roberto Matías Parra-Salazar</b>: sociólogo (UFRO, 2014), Magíster en Ciencias Sociales (2026) y actualmente <b>Doctorando en Ciencias Sociales</b> en la Universidad de La Frontera.</p>
+          <p>Mi investigación aborda la <b>regulación de riesgos socioambientales</b> —de la contaminación de lagos patagónicos a los impactos de la infraestructura de IA y los centros de datos— con producción indexada en <b>Sustainability (Q1 JCR)</b>.</p>
+          <p>En paralelo llevo la teoría a la práctica: <b>coordino programas territoriales municipales</b>, diseño diagnósticos con métodos mixtos y construyo herramientas de datos (Python, Google Earth Engine) para la toma de decisiones públicas.</p>
+        </div>
+      </div>
+      <div class="portrait reveal">
+        <img src="../assets/profile.jpeg" alt="Matías Parra-Salazar">
+        <span class="tag mono">ORCID 0000-0002-9981-6514</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WORK ================= -->
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">02</span><h2 class="sec-title">Trayectoria</h2><span class="sec-meta">Selección</span></div>
+
+    <div class="work-item reveal">
+      <div class="w-year mono">2025 — 2026<br>Vigente</div>
+      <div>
+        <div class="w-role">Coordinador Territorial Inclusivo · Programa DIT</div>
+        <div class="w-org">Municipalidad de Loncoche — DIDECO</div>
+        <p class="w-desc">Coordinación de 12 oficinas municipales y liderazgo en el diseño de la plataforma SIGID de gestión inclusiva, estandarizando procesos de monitoreo territorial.</p>
+      </div>
+      <span class="w-tag">Gestión pública</span>
+    </div>
+
+    <div class="work-item reveal">
+      <div class="w-year mono">2026<br>Vigente</div>
+      <div>
+        <div class="w-role">Investigador responsable · Diagnóstico de la Infancia</div>
+        <div class="w-org">Consejo de Seguridad Comunal — Loncoche</div>
+        <p class="w-desc">Diseño metodológico de métodos mixtos y elaboración del diagnóstico territorial de la infancia, traduciendo evidencia en insumos accionables para decisiones locales.</p>
+      </div>
+      <span class="w-tag">Métodos mixtos</span>
+    </div>
+
+    <div class="work-item reveal">
+      <div class="w-year mono">2023 — 2026</div>
+      <div>
+        <div class="w-role">Becario FONDECYT Iniciación 11230310</div>
+        <div class="w-org">Universidad de La Frontera</div>
+        <p class="w-desc">Investigación sobre regulación de riesgos socioambientales en lagos del centro-sur de Chile: diseño metodológico, revisiones sistemáticas y coautoría indexada (Sustainability Q1).</p>
+      </div>
+      <span class="w-tag">Investigación</span>
+    </div>
+
+    <div class="work-item reveal">
+      <div class="w-year mono">2024</div>
+      <div>
+        <div class="w-role">Coordinador de Encuestadores en Terreno</div>
+        <div class="w-org">Instituto de Estudios Indígenas e Interculturales — UFRO</div>
+        <p class="w-desc">Despliegue territorial del estudio de medición del estado de las lenguas indígenas aymara y mapuche en La Araucanía y Alto Biobío.</p>
+      </div>
+      <span class="w-tag">Trabajo de campo</span>
+    </div>
+
+    <div class="work-item reveal">
+      <div class="w-year mono">2017 — 2026</div>
+      <div>
+        <div class="w-role">Docente · Metodología y Estadística</div>
+        <div class="w-org">Sto. Tomás · S. Sebastián · Mayor · UC Temuco · UFRO</div>
+        <p class="w-desc">Una década de docencia de pregrado y postgrado en metodología, estadística e investigación cualitativa, supervisando hasta 22 grupos de tesis por año.</p>
+      </div>
+      <span class="w-tag">Docencia</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PUBLICATIONS ================= -->
+<section id="pubs">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">03</span><h2 class="sec-title">Publicaciones</h2><span class="sec-meta">WoS / Scopus</span></div>
+    <div class="pub-layout">
+      <div class="pub-list">
+        <article class="pub reveal">
+          <div class="pub-top"><h3>Regulation of Socio-Environmental Risks: Anthropogenic Pollution of Large Lakes in Northern Chilean Patagonia (Llanquihue &amp; Villarrica)</h3><span class="yr">2026</span></div>
+          <p class="auth">Sáez-Ardura, F., <b>Parra-Salazar, M.</b>, Vallejos-Romero, A., et al.</p>
+          <p class="jr">Sustainability · 18(11), 5458</p>
+          <div class="badges"><span class="bdg q1">Q1</span><span class="bdg">WoS / Scopus</span><span class="bdg">FONDECYT 11230310</span></div>
+          <a class="doi" href="https://doi.org/10.3390/su18115458" target="_blank" rel="noopener">→ doi.org/10.3390/su18115458</a>
+        </article>
+
+        <article class="pub reveal">
+          <div class="pub-top"><h3>Airbnb and Housing Commodification in Small Tourist Cities in Southern Chile</h3><span class="yr">2026</span></div>
+          <p class="auth">Vergara-Erices, L., <b>Parra-Salazar, M.</b>, &amp; Olea-Peñaloza, J.</p>
+          <p class="jr">Sustainability · 18(8), 3670</p>
+          <div class="badges"><span class="bdg q1">Q1</span><span class="bdg">WoS / Scopus</span></div>
+          <a class="doi" href="https://doi.org/10.3390/su18083670" target="_blank" rel="noopener">→ doi.org/10.3390/su18083670</a>
+        </article>
+
+        <article class="pub reveal">
+          <div class="pub-top"><h3>Exploring the Socio-Environmental Regulation of Water — A Systematic Review of Sustainable Watershed Management</h3><span class="yr">2025</span></div>
+          <p class="auth">Sáez-Ardura, F., <b>Parra-Salazar, M.</b>, Vallejos-Romero, A., et al.</p>
+          <p class="jr">Sustainability · 17(4), 1588</p>
+          <div class="badges"><span class="bdg q1">Q1</span><span class="bdg">WoS / Scopus</span><span class="bdg">FONDECYT 11230310</span></div>
+          <a class="doi" href="https://doi.org/10.3390/su17041588" target="_blank" rel="noopener">→ doi.org/10.3390/su17041588</a>
+        </article>
+
+        <article class="pub reveal">
+          <div class="pub-top"><h3>Evidencia sobre instrumentos para medir el trabajo repetitivo y sus efectos músculo-esqueléticos: una revisión de alcance</h3><span class="yr">2023</span></div>
+          <p class="auth">Cifuentes-Marín, J. B., Schrebler-Guzmán, C. P., <b>Parra-Salazar, R. M.</b>, et al.</p>
+          <p class="jr">EID. Ergonomía, Investigación y Desarrollo · 5(1)</p>
+          <div class="badges"><span class="bdg">Scopus</span><span class="bdg">Revisión de alcance</span></div>
+          <a class="doi" href="https://doi.org/10.29393/EID5-12EIJC60012" target="_blank" rel="noopener">→ doi.org/10.29393/EID5-12EIJC60012</a>
+        </article>
+
+        <article class="pub reveal">
+          <div class="pub-top"><h3>Evidencias sobre los factores de riesgo del síndrome de hombro doloroso en deportistas: una revisión de alcance</h3><span class="yr">2023</span></div>
+          <p class="auth">Equipo de investigación · <b>Parra-Salazar, M.</b> (metodólogo)</p>
+          <p class="jr">RICCAFD · 12(2)</p>
+          <div class="badges"><span class="bdg">Scopus</span><span class="bdg">Revisión de alcance</span></div>
+          <a class="doi" href="https://doi.org/10.24310/riccafd.12.2.2023.16863" target="_blank" rel="noopener">→ doi.org/10.24310/riccafd.12.2.2023.16863</a>
+        </article>
+
+        <article class="pub reveal">
+          <div class="pub-top"><h3>Depresión, ansiedad y estado nutricional en adolescentes de la ciudad de Temuco</h3><span class="yr">2022</span></div>
+          <p class="auth">Equipo de investigación · <b>Parra-Salazar, M.</b> (metodólogo)</p>
+          <p class="jr">REMA · 24(1), 13-25</p>
+          <div class="badges"><span class="bdg">Latindex</span></div>
+          <a class="doi" href="https://doi.org/10.17811/rema.24.1.2022.13-25" target="_blank" rel="noopener">→ doi.org/10.17811/rema.24.1.2022.13-25</a>
+        </article>
+      </div>
+
+      <aside class="chart-card reveal">
+        <h4>Producción por año</h4>
+        <div class="chart" id="chart">
+          <div class="bar-col"><div class="bar" data-h="34"><span>1</span></div><div class="bar-yr">'22</div></div>
+          <div class="bar-col"><div class="bar" data-h="68"><span>2</span></div><div class="bar-yr">'23</div></div>
+          <div class="bar-col"><div class="bar" data-h="34"><span>1</span></div><div class="bar-yr">'25</div></div>
+          <div class="bar-col"><div class="bar" data-h="100"><span>2</span></div><div class="bar-yr">'26</div></div>
+        </div>
+        <p class="chart-note">3 de 6 artículos en revistas <b style="color:var(--amber)">Q1</b>. Revisor para Routledge / Taylor &amp; Francis (2026).</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SKILLS ================= -->
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">04</span><h2 class="sec-title">Métodos &amp; herramientas</h2><span class="sec-meta">Caja de herramientas</span></div>
+    <div class="skills">
+      <div class="skill reveal"><div class="i mono">/ 01</div><h4>Análisis cuantitativo</h4><div class="tags"><span>SPSS</span><span>Estadística inferencial</span><span>Regresiones</span><span>Excel</span></div></div>
+      <div class="skill reveal"><div class="i mono">/ 02</div><h4>Análisis cualitativo</h4><div class="tags"><span>Atlas.ti</span><span>NVivo</span><span>Análisis temático</span><span>Métodos mixtos</span></div></div>
+      <div class="skill reveal"><div class="i mono">/ 03</div><h4>Ciencia de datos</h4><div class="tags"><span>Python</span><span>R</span><span>Automatización</span><span>LLMs</span></div></div>
+      <div class="skill reveal"><div class="i mono">/ 04</div><h4>Geomática / SIG</h4><div class="tags"><span>Google Earth Engine</span><span>GeoParquet</span><span>Datos espaciales</span></div></div>
+      <div class="skill reveal"><div class="i mono">/ 05</div><h4>Síntesis de evidencia</h4><div class="tags"><span>Revisiones sistemáticas</span><span>Zotero</span><span>Rayyan</span><span>WoS · Scopus</span></div></div>
+      <div class="skill reveal"><div class="i mono">/ 06</div><h4>Infraestructura</h4><div class="tags"><span>Docker</span><span>Proxmox</span><span>LaTeX</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact" class="cta">
+  <div class="wrap reveal">
+    <p class="big">¿Construimos algo<br>con <em>evidencia real</em>?</p>
+    <a href="mailto:rm.parrasalazar@gmail.com" class="cta-mail">rm.parrasalazar@gmail.com</a>
+    <div class="cta-links">
+      <a href="https://orcid.org/0000-0002-9981-6514" target="_blank" rel="noopener" class="btn btn-ghost">ORCID</a>
+      <a href="mailto:rm.parrasalazar@gmail.com" class="btn btn-fill">Escríbeme</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap" style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;width:100%;max-width:var(--max)">
+    <span>© 2026 Roberto Matías Parra-Salazar</span>
+    <span>Temuco · La Araucanía · Chile</span>
+    <span>Sociólogo / Investigador</span>
+  </div>
+</footer>
+
+<a href="../index.html" class="switch">← Versión clásica</a>
+
+<script>
+// progress + active dot + reveal
+const progress=document.getElementById('progress');
+const dots=[...document.querySelectorAll('.dots a')];
+const secs=dots.map(d=>document.querySelector(d.getAttribute('href')));
+function onScroll(){
+  const h=document.documentElement;
+  progress.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  let idx=0;
+  secs.forEach((s,i)=>{ if(s && s.getBoundingClientRect().top<=window.innerHeight*0.4) idx=i; });
+  dots.forEach((d,i)=>d.classList.toggle('active',i===idx));
+}
+window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+// reveal on view
+const io=new IntersectionObserver((es)=>{
+  es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }});
+},{threshold:0.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// animated counters
+const cio=new IntersectionObserver((es)=>{
+  es.forEach(e=>{
+    if(!e.isIntersecting) return;
+    const el=e.target, to=+el.dataset.to; let cur=0;
+    const step=Math.max(1,Math.round(to/30));
+    const t=setInterval(()=>{ cur+=step; if(cur>=to){cur=to;clearInterval(t);} el.textContent=cur; },28);
+    cio.unobserve(el);
+  });
+},{threshold:0.6});
+document.querySelectorAll('.count').forEach(el=>cio.observe(el));
+
+// chart bars grow when visible
+const chart=document.getElementById('chart');
+const chio=new IntersectionObserver((es)=>{
+  es.forEach(e=>{ if(e.isIntersecting){
+    e.target.querySelectorAll('.bar').forEach((b,i)=>setTimeout(()=>b.style.height=b.dataset.h+'%',i*140));
+    chio.unobserve(e.target);
+  }});
+},{threshold:0.4});
+if(chart) chio.observe(chart);
+
+// rotating word
+const words=['datos territoriales','riesgos socioambientales','métodos mixtos','política pública'];
+let wi=0; const rot=document.getElementById('rotator');
+setInterval(()=>{
+  wi=(wi+1)%words.length;
+  rot.style.opacity=0;
+  setTimeout(()=>{ rot.textContent=words[wi]; rot.style.opacity=1; },300);
+},2600);
+rot.style.transition='opacity .3s';
+</script>
+</body>
+</html>

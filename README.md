@@ -2,7 +2,7 @@
 
 Sitio web personal / currículum de **Matías Parra-Salazar** — Sociólogo, Doctorando en Ciencias Sociales (UFRO), investigación socioambiental.
 
-🌐 **Sitio en vivo:** https://bawatakco.github.io/
+🌐 **Sitio en vivo:** https://matias-parrasalazar.github.io/
 
 ## Sobre el sitio
 
@@ -22,8 +22,10 @@ Secciones:
 
 ```
 .
-├── index.html        # Página principal
-├── css/style.css     # Estilos (sin dependencias)
+├── index.html        # Página principal (versión clásica)
+├── v2/               # Versión "dossier" — diseño oscuro y animado
+├── v3/               # Versión "Sur de Chile" — enfoque en gestión territorial
+├── css/style.css     # Estilos de la versión clásica (sin dependencias)
 ├── assets/           # Imágenes (foto de perfil)
 ├── .nojekyll         # Desactiva el procesamiento Jekyll de GitHub Pages
 └── README.md
